@@ -334,3 +334,11 @@ p {
   background-color: rgba(249, 168, 37, 0.15);
   color: var(--md-sys-color-warning);
 }
+
+/* Responsive Utilities */
+@media (max-width: 576px) {
+  .btn-mobile-full {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

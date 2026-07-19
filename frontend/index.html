@@ -246,6 +246,55 @@
         padding: 2rem;
       }
     }
+
+    @media (max-width: 576px) {
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 24px;
+        padding: 1rem;
+        margin-top: 0.5rem;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+      }
+      .nav-links a.nav-item {
+        font-size: 0.85rem;
+        padding: 0.4rem 0.8rem;
+      }
+      .nav-links a.btn {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem !important;
+      }
+      .hero-title {
+        font-size: 2.25rem;
+        letter-spacing: -1px;
+      }
+      .hero-tagline {
+        font-size: 1.15rem;
+      }
+      .hero-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1.75rem;
+      }
+      .hero-btn {
+        font-size: 0.95rem;
+        padding: 0.85rem 1.75rem;
+        width: 100%;
+      }
+      .features-container {
+        padding: 0 1rem 3rem 1rem;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .feature-card {
+        padding: 1.75rem 1.5rem;
+      }
+    }
   </style>
 </head>
 <body>

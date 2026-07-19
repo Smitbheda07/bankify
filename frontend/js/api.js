@@ -158,6 +158,22 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(link);
   }
 
+  // Mobile Sidebar close button dynamic injection
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar) {
+    if (!document.getElementById('sidebar-close')) {
+      const closeBtn = document.createElement('button');
+      closeBtn.id = 'sidebar-close';
+      closeBtn.className = 'sidebar-close-btn';
+      closeBtn.innerHTML = '<i class="fas fa-times"></i>';
+      sidebar.appendChild(closeBtn);
+      
+      closeBtn.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+      });
+    }
+  }
+
   // Material Design Ripple Effect on click
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn');

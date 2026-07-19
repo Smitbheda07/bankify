@@ -280,6 +280,49 @@
   .mobile-menu-btn {
     display: block;
   }
+  
+  /* Sidebar close button hidden on desktop */
+  .sidebar-close-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 992px) {
+  /* Sidebar backdrop overlay using sibling selector */
+  .sidebar.open ~ .main-content::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(28, 27, 31, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Sidebar close button visible on mobile sidebars */
+  .sidebar-close-btn {
+    display: block;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--md-sys-color-outline);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    z-index: 101;
+  }
+  
+  .sidebar-close-btn:hover {
+    color: var(--md-sys-color-primary);
+  }
 }
 
 @media (max-width: 768px) {
@@ -291,5 +334,102 @@
   }
   .user-greeting h1 {
     font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Compact content margins */
+  .main-content {
+    padding: 1rem;
+    gap: 1.25rem;
+  }
+
+  /* Compact top bar */
+  .top-bar {
+    gap: 8px !important;
+  }
+  .user-greeting h1 {
+    font-size: 1.25rem !important;
+  }
+  #current-date {
+    display: none !important;
+  }
+  .top-bar > .glass-card {
+    padding: 0.4rem 0.8rem !important;
+  }
+  #chip-name {
+    font-size: 0.8rem !important;
+  }
+
+  /* Quick action cards display as 2x2 grid */
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .action-card {
+    padding: 1.25rem 1rem;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    border-radius: 20px;
+    width: 100%;
+  }
+  .action-icon-circle {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  /* Compact tables styling */
+  .data-table-container {
+    margin: 0 -0.5rem;
+  }
+  .data-table th {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  .data-table td {
+    padding: 0.85rem 0.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Stack stats row */
+  .stats-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .stats-row > .glass-card {
+    padding: 1.25rem !important;
+  }
+
+  /* Inline QR Code card vertical stack */
+  .stats-row > div[style*="display: flex"] {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 1rem !important;
+    align-items: center !important;
+  }
+  .stats-row > div[style*="display: flex"] > div:first-child {
+    padding-right: 0 !important;
+  }
+  .stats-row > div[style*="display: flex"] p {
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Balance card items vertical stack */
+  .stat-card-gradient > div:last-child {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .balance-amount {
+    font-size: 2rem !important;
   }
 }
