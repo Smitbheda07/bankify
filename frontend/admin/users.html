@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify Admin | Manage Users</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar admin-sidebar" id="sidebar">
+      <a href="/admin/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-shield-halved"></i> Admin Console
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="/admin/dashboard.html">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item active">
+          <a href="/admin/users.html">
+            <i class="fas fa-users-gear"></i> Manage Users
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/admin/transactions.html">
+            <i class="fas fa-receipt"></i> Transaction Log
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="admin-logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Exit Console
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>Customer Management</h1>
+          <p>Search, update, toggle active states, or remove bankify accounts</p>
+        </div>
+      </header>
+
+      <!-- Search & Filters -->
+      <section class="admin-filter-bar slide-up">
+        <div style="flex: 1; min-width: 250px; position: relative;">
+          <input type="text" id="user-search-input" class="form-input" style="padding-left: 2.75rem;" placeholder="Search by name, email, account number...">
+          <i class="fas fa-search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--md-sys-color-outline);"></i>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="user-search-btn" class="btn btn-primary" style="background-color: var(--admin-sys-primary);">
+            <i class="fas fa-search"></i> Filter
+          </button>
+          <button id="user-clear-btn" class="btn btn-secondary">Clear</button>
+        </div>
+      </section>
+
+      <!-- Users Ledger Grid Table -->
+      <section class="glass-card slide-up" style="animation-delay: 0.1s;">
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Account Details</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th style="text-align: right;">Administrative Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-tbody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--md-sys-color-outline); padding: 2rem;">Loading customer ledger...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit User Details Modal -->
+  <div class="modal-overlay" id="edit-user-modal">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit User Details</h3>
+        <button class="modal-close-btn" id="edit-modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-user-form">
+          <input type="hidden" id="edit-userid">
+          
+          <div class="input-group">
+            <label for="edit-fullname" class="input-label">Full Name</label>
+            <input type="text" id="edit-fullname" class="form-input" required>
+          </div>
+
+          <div class="input-group">
+            <label for="edit-phone" class="input-label">Phone Number</label>
+            <input type="tel" id="edit-phone" class="form-input">
+          </div>
+
+          <div class="input-group">
+            <label for="edit-address" class="input-label">Address</label>
+            <textarea id="edit-address" class="form-input" rows="2" style="resize: vertical;"></textarea>
+          </div>
+
+          <div class="auth-form-row">
+            <div class="input-group">
+              <label for="edit-type" class="input-label">Account Type</label>
+              <select id="edit-type" class="form-input" style="appearance: none; -webkit-appearance: none;">
+                <option value="Savings">Savings Account</option>
+                <option value="Checking">Checking Account</option>
+              </select>
+            </div>
+            
+            <div class="input-group">
+              <label for="edit-status" class="input-label">Account Status</label>
+              <select id="edit-status" class="form-input" style="appearance: none; -webkit-appearance: none;">
+                <option value="Active">Active</option>
+                <option value="Deactivated">Deactivated</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="background-color: var(--admin-sys-primary); width: 100%; margin-top: 1rem;">
+            <i class="fas fa-save"></i> Save Customer Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

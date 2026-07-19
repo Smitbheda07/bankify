@@ -1,0 +1,116 @@
+/* Admin Panel Custom Styles */
+
+:root {
+  /* Admin theme - deep red/purple accent representing high authority levels */
+  --admin-sys-primary: #7D5260;
+  --admin-sys-secondary: #E8DEF8;
+  --admin-sys-dark: #2A181D;
+}
+
+/* Sidebar Branding Override */
+.admin-sidebar {
+  border-right: 1px solid rgba(125, 82, 96, 0.2);
+}
+
+.admin-sidebar .sidebar-brand {
+  color: var(--admin-sys-primary);
+}
+
+.admin-sidebar .sidebar-item.active a {
+  background-color: #F8EEF0;
+  color: var(--admin-sys-primary);
+}
+
+.admin-sidebar .sidebar-item a:hover:not(.active) {
+  background-color: rgba(125, 82, 96, 0.08);
+  color: var(--admin-sys-primary);
+}
+
+/* Aggregate Stat Cards Layout */
+.admin-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-stat-card {
+  border-left: 6px solid var(--admin-sys-primary);
+  background: #FFFFFF;
+}
+
+.admin-stat-number {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--admin-sys-primary);
+  margin: 0.5rem 0;
+}
+
+/* Actions */
+.control-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  background: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}
+
+.btn-icon-danger {
+  color: var(--md-sys-color-error);
+  background: rgba(198, 40, 40, 0.1);
+}
+.btn-icon-danger:hover {
+  background: var(--md-sys-color-error);
+  color: white;
+}
+
+.btn-icon-success {
+  color: var(--md-sys-color-success);
+  background: rgba(46, 125, 50, 0.1);
+}
+.btn-icon-success:hover {
+  background: var(--md-sys-color-success);
+  color: white;
+}
+
+.btn-icon-edit {
+  color: var(--md-sys-color-primary);
+  background: rgba(103, 80, 164, 0.1);
+}
+.btn-icon-edit:hover {
+  background: var(--md-sys-color-primary);
+  color: white;
+}
+
+/* Chart Canvas container */
+.admin-chart-box {
+  background: #FFFFFF;
+  border: 1px solid var(--glass-border);
+}
+
+/* Search Filters admin bar */
+.admin-filter-bar {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid var(--glass-border);
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Transactions History</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="/dashboard.html">
+            <i class="fas fa-chart-pie"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/account.html">
+            <i class="fas fa-university"></i> My Account
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transfer.html">
+            <i class="fas fa-paper-plane"></i> Fund Transfer
+          </a>
+        </li>
+        <li class="sidebar-item active">
+          <a href="/transactions.html">
+            <i class="fas fa-list-ul"></i> Transactions
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/profile.html">
+            <i class="fas fa-user-cog"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>Transaction History</h1>
+          <p>Search and audit your recent bankify transaction logs</p>
+        </div>
+      </header>
+
+      <!-- Search Ledger Card -->
+      <section class="glass-card slide-up">
+        <div style="display: flex; gap: 12px; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 250px; position: relative;">
+            <input type="text" id="search-input" class="form-input" style="padding-left: 2.75rem;" placeholder="Search by recipient, account number, or notes...">
+            <i class="fas fa-search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--md-sys-color-outline);"></i>
+          </div>
+          <button id="search-btn" class="btn btn-primary">
+            <i class="fas fa-search"></i> Search
+          </button>
+          <button id="clear-btn" class="btn btn-secondary">
+            Clear
+          </button>
+        </div>
+
+        <!-- Ledger Table -->
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Transaction ID</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="transactions-tbody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: var(--md-sys-color-outline); padding: 2rem;">Loading transactions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Transaction Details Receipt Popup -->
+  <div class="modal-overlay" id="tx-modal">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 id="modal-tx-title">Transaction Receipt</h3>
+        <button class="modal-close-btn" id="modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-tx-details">
+        <!-- filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Fund Transfer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .transfer-card {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="/dashboard.html">
+            <i class="fas fa-chart-pie"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/account.html">
+            <i class="fas fa-university"></i> My Account
+          </a>
+        </li>
+        <li class="sidebar-item active">
+          <a href="/transfer.html">
+            <i class="fas fa-paper-plane"></i> Fund Transfer
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transactions.html">
+            <i class="fas fa-list-ul"></i> Transactions
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/profile.html">
+            <i class="fas fa-user-cog"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>Fund Transfer</h1>
+          <p>Instantly send money to other bankify accounts</p>
+        </div>
+      </header>
+
+      <!-- Balance Sheet Indicator Card -->
+      <section class="glass-card transfer-card slide-up" style="margin-bottom: 1.5rem; background: rgba(103, 80, 164, 0.05); text-align: center; padding: 1.5rem;">
+        <p style="font-size: 0.85rem; color: var(--md-sys-color-primary); font-weight: 500; text-transform: uppercase;">Your Current Balance</p>
+        <h2 style="font-size: 2.25rem; font-weight: 700; color: var(--md-sys-color-primary);" id="sender-balance-indicator">₹0.00</h2>
+        <p style="font-size: 0.8rem; color: var(--md-sys-color-outline); margin-top: 0.25rem;" id="sender-account-indicator">Account: •••• •••• ••••</p>
+      </section>
+
+      <!-- Transfer Form -->
+      <section class="glass-card transfer-card slide-up" style="animation-delay: 0.1s;">
+        <h3 style="border-bottom: 1px solid var(--md-sys-color-surface-variant); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+          <i class="fas fa-paper-plane" style="color: var(--md-sys-color-primary);"></i> Transfer Funds
+        </h3>
+        
+        <form id="transfer-form">
+          <div class="input-group">
+            <label for="receiver_account" class="input-label">Receiver Account Number</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="receiver_account" class="form-input" style="flex: 1;" placeholder="e.g. 3091123456" required>
+              <button type="button" id="scan-qr-btn" class="btn btn-secondary" style="padding: 0 1.25rem; border-radius: 16px; flex-shrink: 0; display: flex; align-items: center; gap: 6px;">
+                <i class="fas fa-camera"></i> Scan
+              </button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="amount" class="input-label">Amount (₹)</label>
+            <input type="number" id="amount" class="form-input" placeholder="Enter amount to transfer" min="1" step="0.01" required>
+          </div>
+
+          <div class="input-group">
+            <label for="note" class="input-label">Transfer Note / Description</label>
+            <input type="text" id="note" class="form-input" placeholder="Add description e.g. Rent, Split Bills (Optional)">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+            <i class="fas fa-circle-check"></i> Confirm & Transfer
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scanner Modal -->
+  <div class="modal-overlay" id="scanner-modal">
+    <div class="glass-card modal-card" style="max-width: 440px; padding: 2rem;">
+      <div class="modal-header">
+        <h3>Scan Receiver QR</h3>
+        <button type="button" class="modal-close-btn" id="scanner-modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div style="margin: 1.5rem 0; display: flex; flex-direction: column; align-items: center; gap: 12px;">
+        <div id="reader" style="width: 100%; max-width: 360px; background: #000; border-radius: 16px; overflow: hidden; border: 3px solid var(--md-sys-color-primary);"></div>
+        <p style="font-size: 0.85rem; color: var(--md-sys-color-outline); text-align: center; max-width: 280px; line-height: 1.4;">
+          Point your device camera at another bankify QR code to capture their account details.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/transfer.js"></script>
+</body>
+</html>

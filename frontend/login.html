@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Sign In</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <style>
+    /* Premium visual overrides for the login container */
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(103, 80, 164, 0.12) 0%, rgba(255, 251, 254, 1) 60%, rgba(125, 82, 96, 0.08) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .auth-card {
+      max-width: 440px;
+      width: 90%;
+      padding: 3rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 16px 48px rgba(103, 80, 164, 0.08);
+      border-radius: 32px;
+      transition: transform 0.3s ease;
+    }
+
+    .auth-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .auth-logo {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 0.5rem;
+      color: var(--md-sys-color-primary);
+    }
+
+    .auth-subtitle {
+      font-size: 0.95rem;
+      color: var(--md-sys-color-secondary);
+      margin-bottom: 2rem;
+    }
+
+    /* Outlined Form Inputs with focus animation */
+    .form-input-container {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-input-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--md-sys-color-outline);
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+    }
+
+    .premium-input {
+      width: 100%;
+      padding: 1.1rem 1.25rem 1.1rem 3rem;
+      font-family: var(--font-family);
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.5);
+      border: 2px solid var(--md-sys-color-outline);
+      border-radius: 16px;
+      color: var(--md-sys-color-on-background);
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .premium-input:focus {
+      border-color: var(--md-sys-color-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 5px rgba(103, 80, 164, 0.12);
+    }
+
+    .premium-input:focus + .form-input-icon {
+      color: var(--md-sys-color-primary);
+    }
+
+    .btn-auth {
+      padding: 1rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      box-shadow: 0 4px 12px rgba(103, 80, 164, 0.2);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      color: var(--md-sys-color-outline);
+      font-size: 0.8rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--md-sys-color-surface-variant);
+    }
+
+    .divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+
+    .divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Login Overlay card -->
+  <div class="glass-card auth-card slide-up">
+    <div class="auth-header">
+      <a href="/" class="auth-logo">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <p class="auth-subtitle">Welcome back! Sign in to continue.</p>
+    </div>
+
+    <!-- Login Form with Icon fields -->
+    <form id="login-form">
+      
+      <div class="form-input-container">
+        <input type="email" id="email" class="premium-input" placeholder="Email Address" required>
+        <i class="fas fa-envelope form-input-icon"></i>
+      </div>
+
+      <div class="form-input-container">
+        <input type="password" id="password" class="premium-input" placeholder="Password" required>
+        <i class="fas fa-lock form-input-icon"></i>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-auth" style="width: 100%;">
+        Sign In <i class="fas fa-arrow-right" style="margin-left: 6px;"></i>
+      </button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <!-- Footer Links -->
+    <div class="auth-footer" style="margin-top: 0;">
+      <p>Need a banking account? <a href="/register.html">Open one now</a></p>
+      <div style="margin-top: 20px; border-top: 1px solid var(--md-sys-color-surface-variant); padding-top: 15px;">
+        <a href="/admin/login.html" style="color: var(--md-sys-color-outline); text-decoration: none; font-size: 0.85rem; font-weight: 500;">
+          <i class="fas fa-shield-halved"></i> Access Administrative Console
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

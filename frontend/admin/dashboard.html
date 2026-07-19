@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify Admin | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Admin Sidebar Navigation -->
+    <aside class="sidebar admin-sidebar" id="sidebar">
+      <a href="/admin/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-shield-halved"></i> Admin Console
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active">
+          <a href="/admin/dashboard.html">
+            <i class="fas fa-chart-line"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/admin/users.html">
+            <i class="fas fa-users-gear"></i> Manage Users
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/admin/transactions.html">
+            <i class="fas fa-receipt"></i> Transaction Log
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="admin-logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Exit Console
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>System Overview</h1>
+          <p>bankify system administrative analytics and health details</p>
+        </div>
+        <div class="glass-card" style="padding: 0.5rem 1.25rem; border-radius: 100px; display: flex; align-items: center; gap: 8px; border-color: rgba(125, 82, 96, 0.2);">
+          <i class="fas fa-shield-halved" style="color: var(--admin-sys-primary); font-size: 1.1rem;"></i>
+          <span id="admin-chip-name" style="font-weight: bold; font-size: 0.9rem; color: var(--admin-sys-primary);">Admin</span>
+        </div>
+      </header>
+
+      <!-- Aggregate Statistics Row -->
+      <section class="admin-stats-row slide-up">
+        <!-- Stat: Total Users -->
+        <div class="glass-card admin-stat-card">
+          <p style="font-weight: 500; font-size: 0.85rem; color: var(--md-sys-color-outline); text-transform: uppercase;">Total Customers</p>
+          <h2 class="admin-stat-number" id="stat-users">0</h2>
+          <p style="font-size: 0.8rem; color: var(--md-sys-color-outline);"><i class="fas fa-users"></i> Registered Accounts</p>
+        </div>
+
+        <!-- Stat: Total Transactions -->
+        <div class="glass-card admin-stat-card">
+          <p style="font-weight: 500; font-size: 0.85rem; color: var(--md-sys-color-outline); text-transform: uppercase;">Simulated Transfers</p>
+          <h2 class="admin-stat-number" id="stat-txs">0</h2>
+          <p style="font-size: 0.8rem; color: var(--md-sys-color-outline);"><i class="fas fa-file-invoice-dollar"></i> Transaction Audits</p>
+        </div>
+
+        <!-- Stat: Total Transferred -->
+        <div class="glass-card admin-stat-card">
+          <p style="font-weight: 500; font-size: 0.85rem; color: var(--md-sys-color-outline); text-transform: uppercase;">Simulated Volume</p>
+          <h2 class="admin-stat-number" id="stat-volume">₹0.00</h2>
+          <p style="font-size: 0.8rem; color: var(--md-sys-color-outline);"><i class="fas fa-money-bill-transfer"></i> Transferred Capital</p>
+        </div>
+      </section>
+
+      <!-- Line Graph Volume trends -->
+      <section class="glass-card admin-chart-box slide-up" style="animation-delay: 0.15s; padding: 1.5rem;">
+        <h3 style="margin-bottom: 1.25rem; font-weight: 700; color: var(--admin-sys-primary);"><i class="fas fa-chart-line"></i> Transaction Volume History</h3>
+        <div style="position: relative; height: 320px;">
+          <canvas id="admin-volume-chart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

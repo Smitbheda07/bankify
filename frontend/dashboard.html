@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item active">
+          <a href="/dashboard.html">
+            <i class="fas fa-chart-pie"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/account.html">
+            <i class="fas fa-university"></i> My Account
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transfer.html">
+            <i class="fas fa-paper-plane"></i> Fund Transfer
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transactions.html">
+            <i class="fas fa-list-ul"></i> Transactions
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/profile.html">
+            <i class="fas fa-user-cog"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1 id="greeting-name">Welcome, Guest</h1>
+          <p id="current-date">Sunday, 19 July 2026</p>
+        </div>
+        <div class="glass-card" style="padding: 0.5rem 1.25rem; border-radius: 100px; display: flex; align-items: center; gap: 8px;">
+          <i class="fas fa-circle-user" style="color: var(--md-sys-color-primary); font-size: 1.25rem;"></i>
+          <span id="chip-name" style="font-weight: 500; font-size: 0.9rem;">Guest User</span>
+        </div>
+      </header>
+
+      <!-- Stat Cards -->
+      <section class="stats-row">
+        <!-- Balance Card -->
+        <div class="glass-card stat-card-gradient slide-up">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p style="font-weight: 500; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Available Balance</p>
+            <button id="show-qr-btn" class="btn" style="padding: 6px 14px; font-size: 0.75rem; border-radius: 100px; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.22); color: white; border: none; cursor: pointer;">
+              <i class="fas fa-qrcode"></i> My QR
+            </button>
+          </div>
+          <h2 class="balance-amount" id="balance-val">₹0.00</h2>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+            <div>
+              <p class="account-num-label">ACCOUNT NUMBER</p>
+              <p style="font-weight: 500;" id="acc-num-val">•••• •••• ••••</p>
+            </div>
+            <div>
+              <p class="account-num-label">IFSC CODE</p>
+              <p style="font-weight: 500;">BKFY0000101</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Card -->
+        <div class="glass-card slide-up" style="animation-delay: 0.1s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <p style="font-weight: 500; text-transform: uppercase; font-size: 0.8rem; color: var(--md-sys-color-primary);">Account Status</p>
+              <h2 style="font-size: 1.8rem; margin: 0.5rem 0;" id="acc-type-val">Savings</h2>
+            </div>
+            <span class="badge badge-success" id="acc-status-badge">Active</span>
+          </div>
+          <p style="font-size: 0.85rem; margin-top: 1rem;" id="branch-val"><i class="fas fa-map-marker-alt"></i> Branch: Main Branch, Mumbai</p>
+        </div>
+
+        <!-- Inline QR Code Card -->
+        <div class="glass-card slide-up" style="animation-delay: 0.15s; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 1.75rem;">
+          <div style="flex: 1; padding-right: 12px;">
+            <p style="font-weight: 500; text-transform: uppercase; font-size: 0.8rem; color: var(--md-sys-color-primary); margin-bottom: 0.5rem;">Scan & Pay QR</p>
+            <p style="font-size: 0.8rem; color: var(--md-sys-color-outline); line-height: 1.4; max-width: 140px; margin: 0;">Scan to transfer funds instantly.</p>
+          </div>
+          <div style="text-align: center;">
+            <div id="dashboard-qr-inline" style="padding: 6px; background: white; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: inline-block;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Action Cards Grid -->
+      <section class="slide-up" style="animation-delay: 0.2s;">
+        <h3 style="margin-bottom: 1rem;">Quick Actions</h3>
+        <div class="actions-grid">
+          <a href="/account.html" class="glass-card action-card">
+            <div class="action-icon-circle"><i class="fas fa-university"></i></div>
+            <span style="font-weight: 500;">View Account</span>
+          </a>
+          <a href="/transfer.html" class="glass-card action-card">
+            <div class="action-icon-circle"><i class="fas fa-paper-plane"></i></div>
+            <span style="font-weight: 500;">Money Transfer</span>
+          </a>
+          <a href="/transactions.html" class="glass-card action-card">
+            <div class="action-icon-circle"><i class="fas fa-list-ul"></i></div>
+            <span style="font-weight: 500;">History Log</span>
+          </a>
+          <a href="/profile.html" class="glass-card action-card">
+            <div class="action-icon-circle"><i class="fas fa-user-cog"></i></div>
+            <span style="font-weight: 500;">User Profile</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Analytics Graph & Recent Transactions -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;" class="slide-up" style="animation-delay: 0.3s;">
+        <!-- Cash Flow Line Chart -->
+        <section class="glass-card" style="padding: 1.5rem;">
+          <h3 style="margin-bottom: 1rem;">Weekly Cash Flow</h3>
+          <div style="position: relative; height: 260px;">
+            <canvas id="balance-chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Recent Transactions -->
+        <section class="glass-card" style="padding: 1.5rem; display: flex; flex-direction: column;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3>Recent Activity</h3>
+            <a href="/transactions.html" style="color: var(--md-sys-color-primary); text-decoration: none; font-size: 0.9rem; font-weight: 500;">View All</a>
+          </div>
+          <div class="data-table-container" style="flex: 1;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tx-body">
+                <tr>
+                  <td colspan="3" style="text-align: center; color: var(--md-sys-color-outline);">No transactions yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Transaction Details Modal -->
+  <div class="modal-overlay" id="tx-modal">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 id="modal-tx-title">Transaction Receipt</h3>
+        <button class="modal-close-btn" id="modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="modal-tx-details">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div class="modal-overlay" id="qr-modal">
+    <div class="glass-card modal-card" style="max-width: 380px; text-align: center;">
+      <div class="modal-header">
+        <h3>My bankify QR</h3>
+        <button class="modal-close-btn" id="qr-modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 1.5rem 0;">
+        <div id="qrcode-container" style="padding: 16px; background: white; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); display: inline-block;"></div>
+        <div style="margin-top: 8px;">
+          <p style="font-size: 1.1rem; font-weight: 700; color: var(--md-sys-color-on-background);" id="qr-username-display">-</p>
+          <p style="font-family: monospace; font-size: 1.15rem; font-weight: bold; color: var(--md-sys-color-primary); margin-top: 4px;" id="qr-acc-display">3091XXXXXX</p>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--md-sys-color-outline); line-height: 1.4; max-width: 250px; margin: 0 auto;">Scan to pay securely via bankify camera scanner</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credit Alert Popup Modal -->
+  <div class="modal-overlay" id="credit-alert-modal">
+    <div class="glass-card modal-card" style="max-width: 400px; text-align: center; border-top: 6px solid var(--md-sys-color-primary);">
+      <div style="margin-top: 1rem;">
+        <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(103, 80, 164, 0.1); color: var(--md-sys-color-primary); display: flex; align-items: center; justify-content: center; font-size: 2.25rem; margin: 0 auto 1.5rem auto; animation: pulse 2s infinite;">
+          <i class="fas fa-hand-holding-dollar"></i>
+        </div>
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: var(--md-sys-color-on-background);">Payment Received!</h2>
+        <p style="color: var(--md-sys-color-secondary); font-size: 0.95rem; margin-top: 0.5rem;" id="alert-sender-details">credited from Sender</p>
+        
+        <div style="margin: 2rem 0; padding: 1.25rem; background: var(--md-sys-color-secondary-container); border-radius: 18px; display: inline-block; width: 100%;">
+          <p style="font-size: 0.85rem; color: var(--md-sys-color-on-secondary-container); text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">Credited Amount</p>
+          <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--md-sys-color-primary); margin-top: 4px;" id="alert-amount-val">₹0.00</h1>
+        </div>
+
+        <div style="text-align: left; background: rgba(255,255,255,0.4); padding: 1rem; border-radius: 16px; border: 1px solid var(--glass-border); margin-bottom: 2rem;">
+          <p style="font-size: 0.75rem; color: var(--md-sys-color-outline); font-weight: bold; text-transform: uppercase;">Message Note</p>
+          <p style="font-size: 0.95rem; color: var(--md-sys-color-on-surface); font-style: italic; margin-top: 4px;" id="alert-note-val">"No note attached"</p>
+        </div>
+
+        <button type="button" id="alert-ack-btn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem; box-shadow: 0 4px 12px rgba(103, 80, 164, 0.2);">
+          Dismiss Notification
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

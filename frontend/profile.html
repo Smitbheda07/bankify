@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Profile Settings</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+
+    .avatar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #b59beb 100%);
+      color: white;
+      font-size: 3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: var(--glass-shadow);
+      border: 4px solid white;
+    }
+
+    .profile-sidebar-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-sidebar-email {
+      font-size: 0.85rem;
+      color: var(--md-sys-color-outline);
+    }
+
+    @media (max-width: 768px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="/dashboard.html">
+            <i class="fas fa-chart-pie"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/account.html">
+            <i class="fas fa-university"></i> My Account
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transfer.html">
+            <i class="fas fa-paper-plane"></i> Fund Transfer
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transactions.html">
+            <i class="fas fa-list-ul"></i> Transactions
+          </a>
+        </li>
+        <li class="sidebar-item active">
+          <a href="/profile.html">
+            <i class="fas fa-user-cog"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>Profile Settings</h1>
+          <p>Update your personal information and account security details</p>
+        </div>
+      </header>
+
+      <!-- Profile Container Grid -->
+      <div class="profile-layout">
+        
+        <!-- Left Side Display card -->
+        <section class="glass-card avatar-container slide-up" style="height: fit-content;">
+          <div class="profile-avatar" id="avatar-initials">U</div>
+          <div class="profile-sidebar-name" id="display-fullname">-</div>
+          <div class="profile-sidebar-email" id="display-email">-</div>
+          <div style="margin-top: 1.5rem; text-align: left; width: 100%; border-top: 1px solid var(--md-sys-color-surface-variant); padding-top: 1rem;">
+            <p style="font-size: 0.8rem; font-weight: 500; color: var(--md-sys-color-outline);"><i class="fas fa-id-card"></i> ACCOUNT NUMBER</p>
+            <p style="font-weight: bold; margin-bottom: 0.75rem;" id="display-accnum">-</p>
+            <p style="font-size: 0.8rem; font-weight: 500; color: var(--md-sys-color-outline);"><i class="fas fa-calendar-check"></i> SIGNED UP ON</p>
+            <p style="font-weight: 500;" id="display-joined">-</p>
+          </div>
+        </section>
+
+        <!-- Right Side Forms card -->
+        <section class="glass-card slide-up" style="animation-delay: 0.1s;">
+          <h3 style="border-bottom: 1px solid var(--md-sys-color-surface-variant); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+            Update Personal Details
+          </h3>
+          
+          <form id="profile-form">
+            <div class="input-group">
+              <label for="fullname" class="input-label">Full Name</label>
+              <input type="text" id="fullname" class="form-input" required>
+            </div>
+
+            <div class="input-group">
+              <label for="phone" class="input-label">Phone Number</label>
+              <input type="tel" id="phone" class="form-input">
+            </div>
+
+            <div class="input-group">
+              <label for="address" class="input-label">Address</label>
+              <textarea id="address" class="form-input" rows="3" style="resize: vertical;" placeholder="Enter your full mailing address..."></textarea>
+            </div>
+
+            <h3 style="border-bottom: 1px solid var(--md-sys-color-surface-variant); padding-bottom: 0.75rem; margin-top: 2rem; margin-bottom: 1.5rem; color: var(--md-sys-color-accent);">
+              Security & Password
+            </h3>
+
+            <div class="input-group">
+              <label for="password" class="input-label">New Password</label>
+              <input type="password" id="password" class="form-input" placeholder="Leave blank to keep current password" minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%; max-width: 250px;">
+              <i class="fas fa-save"></i> Save Profile
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

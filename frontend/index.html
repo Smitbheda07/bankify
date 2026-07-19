@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Secure. Fast. Reliable.</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Premium landing page styling overrides */
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(103, 80, 164, 0.08) 0%, rgba(255, 251, 254, 1) 50%, rgba(232, 222, 248, 0.15) 100%);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: var(--glass-blur);
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    }
+    
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a.nav-item {
+      text-decoration: none;
+      color: var(--md-sys-color-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+    }
+
+    .nav-links a.nav-item:hover {
+      color: var(--md-sys-color-primary);
+      background-color: rgba(103, 80, 164, 0.05);
+    }
+
+    .hero-section {
+      max-width: 900px;
+      margin: 5rem auto 3rem auto;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(98, 91, 113, 0.08);
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--md-sys-color-primary) 0%, #A284E6 50%, var(--md-sys-color-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-tagline {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--md-sys-color-primary);
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem auto;
+      line-height: 1.6;
+      color: var(--md-sys-color-secondary);
+    }
+
+    .hero-btn {
+      font-size: 1.1rem;
+      padding: 1rem 2.5rem;
+      box-shadow: 0 4px 14px rgba(103, 80, 164, 0.25);
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      width: 100%;
+      margin: 3rem auto;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .stat-box {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--md-sys-color-primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--md-sys-color-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Features Section */
+    .features-section-title {
+      text-align: center;
+      margin: 5rem 0 2rem 0;
+    }
+
+    .features-section-title h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--md-sys-color-on-background);
+    }
+
+    .features-section-title p {
+      color: var(--md-sys-color-secondary);
+      font-size: 1.05rem;
+      margin-top: 0.5rem;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem 2rem;
+      width: 100%;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      width: 100%;
+    }
+
+    .feature-card {
+      padding: 2.5rem 2rem;
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .feature-icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 10px rgba(98, 91, 113, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon-wrapper {
+      background: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      transform: rotate(-5deg) scale(1.05);
+    }
+
+    .feature-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--md-sys-color-on-background);
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+      .hero-tagline {
+        font-size: 1.3rem;
+      }
+      .navbar {
+        margin-top: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 20px;
+      }
+      .logo {
+        font-size: 1.3rem;
+      }
+      .stats-banner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Navigation Header -->
+  <nav class="navbar slide-up" style="animation-duration: 0.4s;">
+    <a href="/" class="logo">
+      <i class="fas fa-globe"></i> bankify
+    </a>
+    <div class="nav-links">
+      <a href="/login.html" class="nav-item">Sign In</a>
+      <a href="/register.html" class="btn btn-primary" style="padding: 0.65rem 1.5rem; box-shadow: 0 4px 10px rgba(103, 80, 164, 0.15);">
+        <i class="fas fa-user-plus"></i> Open Account
+      </a>
+    </div>
+  </nav>
+
+  <!-- Premium Hero banner -->
+  <header class="hero-section slide-up" style="animation-delay: 0.1s;">
+    <div class="hero-badge">
+      <i class="fas fa-circle-check"></i> College Mini Project Simulator
+    </div>
+    <h1 class="hero-title">bankify</h1>
+    <div class="hero-tagline">Secure. Fast. Reliable.</div>
+    <p class="hero-subtitle">
+      A premium, interactive digital banking simulator featuring secure simulated funds transfers, visual cash flow analytics, and dedicated administrative control panels.
+    </p>
+    <div>
+      <a href="/register.html" class="btn btn-primary hero-btn">
+        Get Started Instantly <i class="fas fa-arrow-right" style="margin-left: 6px;"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- Stats Showcase Section -->
+  <section class="stats-banner slide-up" style="animation-delay: 0.2s;">
+    <div class="stat-box">
+      <div class="stat-number">₹10,000</div>
+      <div class="stat-label">Initial Seeded Balance</div>
+    </div>
+    <div class="stat-box" style="border-left: 1px solid var(--md-sys-color-surface-variant); border-right: 1px solid var(--md-sys-color-surface-variant);">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Simulated & Secure</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">0 Setup</div>
+      <div class="stat-label">Instant Demo Registration</div>
+    </div>
+  </section>
+
+  <!-- Detailed Feature Section -->
+  <section class="features-container">
+    <div class="features-section-title slide-up" style="animation-delay: 0.3s;">
+      <h2>Core Simulation Modules</h2>
+      <p>Simulating critical banking operations in a pixel-perfect interface</p>
+    </div>
+
+    <!-- 6 Features Showcase grid -->
+    <div class="features-grid slide-up" style="animation-delay: 0.4s;">
+      
+      <!-- Feature 1: P2P Money Transfer -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-paper-plane"></i>
+        </div>
+        <h3>Simulated P2P Transfers</h3>
+        <p>Transfer virtual funds securely between account numbers. Automatically executes database transactions with full validations on recipient statuses.</p>
+      </div>
+
+      <!-- Feature 2: Weekly Cash Flow Graphs -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Interactive Analytics</h3>
+        <p>Monitor your simulated cash flow curve directly on the dashboard. Utilizes Chart.js graphs populated dynamically based on your transactions.</p>
+      </div>
+
+      <!-- Feature 3: Live Alerts -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-bell"></i>
+        </div>
+        <h3>Real-time Alerts</h3>
+        <p>Receive immediate alerts for credited and debited funds. Simulates modern SMS/push alerts using sliding CSS toast notifications.</p>
+      </div>
+
+      <!-- Feature 4: Protected Profiles -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h3>Profile Settings</h3>
+        <p>Edit personal information, change addresses, and update security passwords securely hashed via backend bcrypt standards.</p>
+      </div>
+
+      <!-- Feature 5: Admin Audit Log -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <h3>Global transaction audits</h3>
+        <p>Includes a dedicated global audit ledger for administrators to monitor transfer events and search full system histories.</p>
+      </div>
+
+      <!-- Feature 6: Admin Status Lock -->
+      <div class="glass-card feature-card">
+        <div class="feature-icon-wrapper">
+          <i class="fas fa-ban"></i>
+        </div>
+        <h3>Deactivation Guard</h3>
+        <p>Administrators can suspend or deactivate users, locking their dashboards and instantly blocking their routing numbers from outgoing transfers.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer style="padding: 2.5rem; text-align: center; color: var(--md-sys-color-outline); font-size: 0.85rem; margin-top: auto; border-top: 1px solid var(--md-sys-color-surface-variant); background: rgba(243, 237, 247, 0.2);">
+    &copy; 2026 bankify Digital Banking Project. Designed with Material Design 3. Powered by Node.js, Express, and Supabase.
+  </footer>
+
+  <script src="/js/api.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bankify | Account Details</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .info-item {
+      padding: 1.25rem;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: var(--md-sys-color-outline);
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-value {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--md-sys-color-on-background);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <a href="/dashboard.html" class="sidebar-brand">
+        <i class="fas fa-globe"></i> bankify
+      </a>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <a href="/dashboard.html">
+            <i class="fas fa-chart-pie"></i> Dashboard
+          </a>
+        </li>
+        <li class="sidebar-item active">
+          <a href="/account.html">
+            <i class="fas fa-university"></i> My Account
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transfer.html">
+            <i class="fas fa-paper-plane"></i> Fund Transfer
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/transactions.html">
+            <i class="fas fa-list-ul"></i> Transactions
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/profile.html">
+            <i class="fas fa-user-cog"></i> Profile Settings
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <li class="sidebar-item" style="list-style: none;">
+          <a href="#" id="logout-btn" style="color: var(--md-sys-color-error);">
+            <i class="fas fa-sign-out-alt"></i> Sign Out
+          </a>
+        </li>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="user-greeting">
+          <h1>Account Summary</h1>
+          <p>Detailed insight of your bankify account metadata</p>
+        </div>
+      </header>
+
+      <!-- Account Card Banner -->
+      <section class="glass-card stat-card-gradient slide-up" style="padding: 2.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h2 style="font-size: 1.8rem; font-weight: 700;">bankify Gold</h2>
+          <i class="fas fa-microchip" style="font-size: 2.25rem; color: #E8DEF8;"></i>
+        </div>
+        <p class="account-num-label">ACCOUNT NUMBER</p>
+        <h2 class="balance-amount" style="font-size: 2.25rem; letter-spacing: 1.5px; margin-bottom: 1.5rem;" id="acc-num-display">•••• •••• ••••</h2>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+          <div>
+            <p class="account-num-label">ACCOUNT HOLDER</p>
+            <p style="font-size: 1.1rem; font-weight: 500;" id="acc-holder-display">Guest User</p>
+          </div>
+          <div style="text-align: right;">
+            <p class="account-num-label">BALANCE</p>
+            <h3 style="font-size: 1.5rem;" id="acc-balance-display">₹0.00</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Fields Details Grid and QR Card side-by-side -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;" class="slide-up" style="animation-delay: 0.15s;">
+        <section class="glass-card" style="padding: 2rem;">
+          <h3 style="border-bottom: 1px solid var(--md-sys-color-surface-variant); padding-bottom: 0.75rem;">Identity & Location Details</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Full Name</div>
+              <div class="info-value" id="val-fullname">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Account Number</div>
+              <div class="info-value" id="val-accnum">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Account Type</div>
+              <div class="info-value" id="val-type">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">IFSC Code</div>
+              <div class="info-value" id="val-ifsc">BKFY0000101</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Branch Name</div>
+              <div class="info-value" id="val-branch">Main Branch, Mumbai</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Opening Date</div>
+              <div class="info-value" id="val-opendate">-</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personal QR Code Card -->
+        <section class="glass-card" style="padding: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+          <h3 style="border-bottom: 1px solid var(--md-sys-color-surface-variant); padding-bottom: 0.75rem; width: 100%; text-align: left; margin-bottom: 1.5rem;">Scan & Receive Funds</h3>
+          <div id="account-qr-code" style="padding: 16px; background: white; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); display: inline-block; margin-bottom: 1rem;"></div>
+          <p style="font-size: 0.95rem; font-weight: 700; color: var(--md-sys-color-primary);" id="account-qr-label">-</p>
+          <p style="font-size: 0.8rem; color: var(--md-sys-color-outline); margin-top: 6px; max-width: 250px; line-height: 1.4;">
+            Share this QR code with other bankify users to scan with their device camera and transfer funds instantly.
+          </p>
+        </section>
+      </div>
+
+      <!-- Simulated Project Notice -->
+      <section class="glass-card slide-up" style="animation-delay: 0.25s; border-left: 6px solid var(--md-sys-color-primary);">
+        <h3 style="color: var(--md-sys-color-primary);"><i class="fas fa-circle-info"></i> Project Information</h3>
+        <p style="font-size: 0.95rem; margin-top: 0.5rem;">
+          bankify is a simulation application designed for college mini project demonstration. 
+          All figures, account numbers, and currency details displayed are dummy data generated locally. 
+          No real financial currency is involved or processed.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>
